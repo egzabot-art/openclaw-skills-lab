@@ -17,6 +17,10 @@ Prototype sandbox for testing a small set of workflow skills inspired by oh-my-c
 - `autopilot`
 - `cancel`
 
+## Phase 2 Skills
+
+- `security-review`
+
 ## Design Principles
 
 - Each skill must have a sharp identity.

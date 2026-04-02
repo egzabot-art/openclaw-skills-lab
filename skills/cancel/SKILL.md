@@ -1,6 +1,6 @@
 ---
 name: cancel
-description: Stop the current workflow or execution mode cleanly. Use when the user wants to abort the active process, stop autonomous execution, end a parallel run, or exit a workflow without confusion about what was completed and what remains.
+description: Stop the current workflow or execution mode cleanly. Use when the user says "cancel", "stop", "abort", "stop autopilot", or wants to end an active process without confusion about what was completed and what remains.
 ---
 
 # Cancel
@@ -50,6 +50,10 @@ A cancellation report should include:
 - incomplete portion
 - preserved context, if any
 - suggested next step, if useful
+
+## Boundary
+
+`cancel` ends the current run. It does not summarize unfinished work as if it were done.
 
 ## Quality bar
 

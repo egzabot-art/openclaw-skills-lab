@@ -26,3 +26,10 @@ These are not executable commands. They are example prompts to test how the skil
 
 - "Cancel the current workflow"
 - "Stop autopilot and tell me what remains"
+
+## security-review
+
+- "Security review this auth flow before shipping"
+- "Audit this file upload endpoint for security issues"
+- "Review this session handling logic for realistic risks"
+- "Check this webhook/auth/upload path for security problems before release"

@@ -1,6 +1,6 @@
 ---
 name: ulw
-description: Run independent work lanes in parallel for maximum useful throughput. Use when a task can be safely decomposed into multiple bounded subtasks that do not depend on each other and benefit from concurrent execution.
+description: Run independent work lanes in parallel for maximum useful throughput. Use when the user says "ulw", "run this in parallel", or when a task can be safely decomposed into bounded subtasks that do not depend on each other.
 ---
 
 # ULW
@@ -35,6 +35,7 @@ This skill is about fan-out and coordination of independent subtasks. It is not 
 - Run only the independent lanes in parallel.
 - Keep dependent work sequential.
 - Prefer a few well-formed lanes over many noisy ones.
+- Do not invent parallelism where integration cost will erase the gain.
 - Merge results only after lane outputs are understood.
 - Finish with lightweight verification.
 
@@ -71,6 +72,10 @@ Use proportionate checks such as:
 - build/typecheck passes
 - expected files changed
 - no obvious integration conflicts remain
+
+## Boundaries
+
+If the work needs persistence, retries, or long-lived orchestration, hand off to `autopilot` rather than stretching `ulw` beyond parallel execution.
 
 ## Quality bar
 

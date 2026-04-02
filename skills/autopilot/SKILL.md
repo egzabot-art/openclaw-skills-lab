@@ -1,6 +1,6 @@
 ---
 name: autopilot
-description: Orchestrate a task from request to verified result with minimal back-and-forth. Use when the user wants hands-off execution for non-trivial work that may require clarification, planning, implementation, parallel execution, and verification.
+description: Orchestrate a task from request to verified result with minimal back-and-forth. Use when the user says things like "autopilot this", "handle this end to end", "build this for me", or wants hands-off execution for work that may require clarification, planning, implementation, parallel execution, and verification.
 ---
 
 # Autopilot
@@ -44,6 +44,7 @@ Typical tools under this mode are:
 - Keep progress updates concise and meaningful.
 - Verify before claiming completion.
 - Stop and surface blockers instead of bluffing.
+- Use the lightest sufficient workflow; do not turn every task into a ceremony.
 
 ## Default workflow
 
@@ -53,7 +54,7 @@ Typical tools under this mode are:
 
 2. Grounding
    - inspect local context
-   - research first if the right path is unclear
+   - use `research` first if the right path is unclear
 
 3. Planning
    - create a short execution plan when needed
@@ -78,6 +79,14 @@ Pause and ask when:
 - a major branching product decision is unresolved
 - the task remains too ambiguous after reasonable grounding
 - repeated verification failures indicate a deeper issue
+
+## Composition rules
+
+`autopilot` may call into:
+- `research` to understand
+- `plan` to structure
+- `ulw` to accelerate execution
+- `cancel` to stop cleanly if the run must end early
 
 ## Output shape
 
